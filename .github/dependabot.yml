@@ -1,4 +1,6 @@
 version: 2
+# Only ecosystems with a file in the repo are listed. There is no Python file or
+# Dockerfile, so the pip and docker entries were removed. Add one back with its file.
 updates:
   - package-ecosystem: "github-actions"
     directory: "/"
@@ -6,6 +8,13 @@ updates:
       interval: "weekly"
     open-pull-requests-limit: 5
     labels: ["deps", "github-actions"]
+    # CodeQL init, analyze and upload-sarif must stay on one version, or CodeQL
+    # refuses to run. One group means one PR for all three.
+    groups:
+      codeql-action:
+        patterns:
+          - "github/codeql-action"
+          - "github/codeql-action/*"
 
   - package-ecosystem: "npm"
     directory: "/"
@@ -16,17 +25,3 @@ updates:
     groups:
       minor-and-patch:
         update-types: ["minor", "patch"]
-
-  - package-ecosystem: "pip"
-    directory: "/"
-    schedule:
-      interval: "weekly"
-    open-pull-requests-limit: 5
-    labels: ["deps", "pip"]
-
-  - package-ecosystem: "docker"
-    directory: "/"
-    schedule:
-      interval: "weekly"
-    open-pull-requests-limit: 3
-    labels: ["deps", "docker"]
